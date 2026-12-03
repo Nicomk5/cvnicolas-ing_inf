@@ -308,12 +308,6 @@
           </iframe>
         </div>
 
-        <p class="pf-doc__fallback">
-
-          Si no se visualiza en tu dispositivo, utiliza los botones
-          para abrir o descargar el PDF.
-        </p>
-
       </article>`;
 
     function montarIdentidad() {
