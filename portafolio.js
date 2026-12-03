@@ -309,9 +309,6 @@
         </div>
 
         <p class="pf-doc__fallback">
-          El documento se encuentra en la misma carpeta que
-          <strong>portafolio.html</strong> y debe llamarse
-          <strong>${IDENTIDAD_PDF_NOMBRE}</strong>.
 
           Si no se visualiza en tu dispositivo, utiliza los botones
           para abrir o descargar el PDF.
