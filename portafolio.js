@@ -91,6 +91,7 @@
     ];
 
     /* ---------- Piezas reutilizables ---------- */
+
     const status = (a) =>
         a.tpl
             ? '<span class="pf-status ready mono">Disponible</span>'
@@ -110,6 +111,7 @@
         "</nav>";
 
     /* ---------- Vistas ---------- */
+
     function homeView() {
         const cards = PF.map(
             (c, i) => `
@@ -208,7 +210,7 @@
 
     /* ---------- SECCIÓN IDENTIDAD ---------- */
 
-    // Ruta del PDF que agregarás manualmente al repositorio.
+    // El PDF estará en la misma carpeta que portafolio.html.
     const IDENTIDAD_PDF_RUTA = "identidad.pdf";
     const IDENTIDAD_PDF_NOMBRE = "identidad.pdf";
 
@@ -301,18 +303,18 @@
           <iframe
             src="${src}#view=FitH"
             title="Vista previa del documento de Identidad"
-            loading="lazy">
+            loading="lazy"
+            style="width: 100%; height: 750px; border: none; background: white;">
           </iframe>
         </div>
 
         <p class="pf-doc__fallback">
-          Si todavía no agregaste el archivo, coloca
-          <strong>${IDENTIDAD_PDF_NOMBRE}</strong>
-          en la carpeta <strong>documentos</strong>,
-          junto a <strong>portafolio.html</strong>.
+          El documento se encuentra en la misma carpeta que
+          <strong>portafolio.html</strong> y debe llamarse
+          <strong>${IDENTIDAD_PDF_NOMBRE}</strong>.
 
-          Si no se ve la vista previa en tu dispositivo,
-          utiliza los botones de arriba para abrir o descargar el PDF.
+          Si no se visualiza en tu dispositivo, utiliza los botones
+          para abrir o descargar el PDF.
         </p>
 
       </article>`;
