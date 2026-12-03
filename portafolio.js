@@ -1,12 +1,5 @@
 /* ==========================================================================
    PORTAFOLIO (Tutoría) — navegación por hash, sin librerías
-   Rutas:  #/                      → inicio del portafolio (3 categorías)
-           #/<categoria>           → actividades de la categoría
-           #/<categoria>/<actividad> → vista individual de la actividad
-
-   PARA AGREGAR UNA ACTIVIDAD NUEVA:
-   1) Crea en portafolio.html un <template id="tpl-<id-de-la-actividad>">.
-   2) Agrega aquí, en esa actividad, la propiedad tpl.
    ========================================================================== */
 (() => {
     "use strict";
@@ -210,7 +203,7 @@
 
     /* ---------- SECCIÓN IDENTIDAD ---------- */
 
-    // El PDF estará en la misma carpeta que portafolio.html.
+    // El PDF está en la misma carpeta que portafolio.html.
     const IDENTIDAD_PDF_RUTA = "identidad.pdf";
     const IDENTIDAD_PDF_NOMBRE = "identidad.pdf";
 
