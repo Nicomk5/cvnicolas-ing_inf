@@ -207,6 +207,134 @@
         };
     }
 
+    /* ---------- Sección IDENTIDAD (ruta  #/identidad) ----------
+       El PDF lo agregas tú manualmente al repositorio. La página lo busca en estas
+       rutas (en este orden) y muestra el visor en cuanto exista alguno.
+       Recomendada:  documentos/identidad.pdf   (carpeta "documentos" junto a portafolio.html) */
+    const IDENTIDAD_PDF_RUTAS = [
+        "documentos/identidad.pdf",
+        "public/documentos/identidad.pdf",
+        "identidad.pdf"
+    ];
+    const IDENTIDAD_PDF_NOMBRE = "identidad.pdf";
+
+    function identidadView() {
+        return {
+            title: `Identidad | ${SITE}`,
+            html: `
+      <div class="container">
+        <header class="pf-act-head idn-head reveal">
+          <span class="pf-badge mono">🪪 Tutoría · 5.º semestre</span>
+          <h1 tabindex="-1">Identidad</h1>
+          <p class="idn-sub mono">Identidad profesional, ética y participación universitaria.</p>
+        </header>
+
+        <div class="pf-lead pf-text idn-desc reveal">
+          <p>Espacio destinado a presentar las evidencias de las actividades académicas relacionadas con mi
+            identidad institucional, desarrollo profesional, ética y participación universitaria.</p>
+        </div>
+
+        <ul class="tags idn-topics reveal">
+          <li>Identidad institucional</li>
+          <li>Desarrollo profesional</li>
+          <li>Ética</li>
+          <li>Participación universitaria</li>
+        </ul>
+
+        <section class="pf-block">
+          <h2 class="pf-h2 reveal"><span class="mono">01.</span> Documento de evidencia</h2>
+          <div id="idn-doc">
+            <p class="pf-doc__checking mono">Buscando el documento…</p>
+          </div>
+        </section>
+
+        <div class="pf-actions">
+          <a class="btn btn-outline" href="#/">← Ir al Portafolio</a>
+        </div>
+      </div>`
+        };
+    }
+
+    async function pdfExiste(url) {
+        try {
+            let r = await fetch(url, { method: "HEAD", cache: "no-store" });
+            if (r.status === 405 || r.status === 501) r = await fetch(url, { cache: "no-store" });
+            return r.ok && (r.headers.get("content-type") || "").toLowerCase().includes("pdf");
+        } catch (e) {
+            return false;
+        }
+    }
+
+    async function buscarPdf() {
+        for (const ruta of IDENTIDAD_PDF_RUTAS) {
+            if (await pdfExiste(ruta)) return ruta;
+        }
+        return null;
+    }
+
+    const pdfCardHTML = (src) => `
+      <article class="pf-doc reveal">
+        <header class="pf-doc__head">
+          <span class="pf-doc__icon" aria-hidden="true">📄</span>
+          <div>
+            <h3 class="pf-doc__title">Evidencia de Identidad</h3>
+            <p class="pf-doc__desc">Evidencia de la actividad de Tutoría de quinto semestre sobre identidad
+              institucional, desarrollo profesional, ética y participación universitaria.</p>
+          </div>
+        </header>
+
+        <div class="pf-doc__actions">
+          <a class="btn btn-outline" href="${src}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+          <a class="btn btn-outline" href="${src}" download="${IDENTIDAD_PDF_NOMBRE}">Descargar PDF</a>
+        </div>
+
+        <div class="pf-doc__viewer">
+          <iframe src="${src}#view=FitH" title="Vista previa del documento de Identidad" loading="lazy"></iframe>
+        </div>
+
+        <p class="pf-doc__fallback">¿No se ve la vista previa en tu dispositivo? Usa los botones de arriba o
+          <a href="${src}" target="_blank" rel="noopener noreferrer">abre el PDF en otra pestaña</a>.
+        </p>
+      </article>`;
+
+    const pdfFaltanteHTML = () => `
+      <article class="pf-doc pf-doc--missing reveal" role="status">
+        <header class="pf-doc__head">
+          <span class="pf-doc__icon" aria-hidden="true">🕒</span>
+          <div>
+            <h3 class="pf-doc__title">Documento todavía no disponible</h3>
+            <p class="pf-doc__desc">La evidencia de esta sección se publicará próximamente. Vuelve a consultar
+              más adelante.</p>
+          </div>
+        </header>
+      </article>`;
+
+    let identidadToken = 0;
+
+    async function montarIdentidad() {
+        const token = ++identidadToken;
+        const slot = document.getElementById("idn-doc");
+        if (!slot) return;
+        const src = await buscarPdf();
+        // Si mientras tanto el usuario cambió de vista, no se toca nada.
+        if (token !== identidadToken || !document.body.contains(slot)) return;
+        slot.innerHTML = src ? pdfCardHTML(src) : pdfFaltanteHTML();
+        reveal(slot);
+    }
+
+    /* ---------- Menú: marca la opción activa según la ruta ---------- */
+    const navPortafolio = document.querySelector('.nav-link[data-nav="portafolio"]');
+    const navIdentidad = document.querySelector('.nav-link[data-nav="identidad"]');
+
+    function marcarMenu(esIdentidad) {
+        [[navPortafolio, !esIdentidad], [navIdentidad, esIdentidad]].forEach(([el, activo]) => {
+            if (!el) return;
+            el.classList.toggle("active", activo);
+            if (activo) el.setAttribute("aria-current", "page");
+            else el.removeAttribute("aria-current");
+        });
+    }
+
     /* ---------- Animación de entrada (scroll reveal) ---------- */
     const io =
         "IntersectionObserver" in window && !reduceMotion
@@ -235,12 +363,22 @@
     /* ---------- Router ---------- */
     function render() {
         const [catId, actId] = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-        const cat = PF.find((c) => c.id === catId);
+        const esIdentidad = catId === "identidad";
+        const cat = esIdentidad ? null : PF.find((c) => c.id === catId);
         const act = cat && cat.activities.find((a) => a.id === actId);
 
-        const view = !cat ? homeView() : !act ? categoryView(cat) : activityView(cat, act);
+        identidadToken++;
+        const view = esIdentidad
+            ? identidadView()
+            : !cat
+                ? homeView()
+                : !act
+                    ? categoryView(cat)
+                    : activityView(cat, act);
         root.innerHTML = view.html;
         document.title = view.title;
+        marcarMenu(esIdentidad);
+        if (esIdentidad) montarIdentidad();
 
         if (act && act.tpl) {
             const tpl = document.getElementById(act.tpl);
