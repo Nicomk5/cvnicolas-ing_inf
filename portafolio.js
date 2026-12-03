@@ -209,7 +209,7 @@
     /* ---------- SECCIÓN IDENTIDAD ---------- */
 
     // Ruta del PDF que agregarás manualmente al repositorio.
-    const IDENTIDAD_PDF_RUTA = "documentos/identidad.pdf";
+    const IDENTIDAD_PDF_RUTA = "identidad.pdf";
     const IDENTIDAD_PDF_NOMBRE = "identidad.pdf";
 
     function identidadView() {
@@ -247,7 +247,7 @@
           </h2>
 
           <div id="idn-doc">
-            ${pdfCardHTML(identidad.pdf)}
+            ${pdfCardHTML(IDENTIDAD_PDF_RUTA)}
           </div>
         </section>
 
