@@ -247,7 +247,7 @@
           </h2>
 
           <div id="idn-doc">
-            ${pdfCardHTML(IDENTIDAD_PDF_RUTA)}
+            ${pdfCardHTML(identidad.pdf)}
           </div>
         </section>
 
